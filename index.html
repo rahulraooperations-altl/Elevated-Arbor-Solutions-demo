@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elevated Arbor Solutions – ISA Certified Arborist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root {
+    --forest: #0f2f1f;
+    --forest-mid: #163d28;
+    --forest-light: #1e5235;
+    --sage: #7a9e87;
+    --sage-light: #a8c4b0;
+    --sand: #d4c5a9;
+    --sand-light: #ede4d3;
+    --charcoal: #2a2a2a;
+    --offwhite: #f5f1ea;
+    --gold: #c9a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--forest);
+    color: var(--offwhite);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* TYPOGRAPHY */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(15,47,31,0.95);
+    backdrop-filter: blur(20px);
+    padding: 1rem 3rem;
+    border-bottom: 1px solid rgba(122,158,135,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--offwhite);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,241,234,0.7); margin-left: 2.5rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--offwhite); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    border: 1px solid rgba(201,169,110,0.5);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold) !important;
+    transition: all 0.3s ease !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--forest) !important;
+  }
+
+  /* HERO */
+  #hero {
+    height: 100vh; position: relative;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=2000&q=90');
+    background-size: cover; background-position: center 30%;
+    transform-origin: center;
+    will-change: transform;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(15,47,31,0.85) 0%,
+      rgba(15,47,31,0.4) 50%,
+      rgba(10,20,15,0.75) 100%
+    );
+  }
+  .hero-fog {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(201,169,110,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(122,158,135,0.08) 0%, transparent 50%);
+    animation: fogDrift 12s ease-in-out infinite alternate;
+  }
+  @keyframes fogDrift {
+    from { opacity: 0.6; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.05); }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 2rem;
+    max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(201,169,110,0.4);
+    padding: 0.4rem 1.2rem;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+    background: rgba(15,47,31,0.3);
+    backdrop-filter: blur(10px);
+  }
+  .hero-badge::before {
+    content: ''; width: 5px; height: 5px;
+    background: var(--gold); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--offwhite);
+    margin-bottom: 1.5rem;
+  }
+  .hero-h1 em { font-style: italic; color: var(--sage-light); }
+  .hero-sub {
+    font-size: 0.95rem; letter-spacing: 0.08em;
+    color: rgba(245,241,234,0.65);
+    text-transform: uppercase; margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-buttons { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--forest);
+    padding: 1rem 2.5rem;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 500; cursor: pointer;
+    border: none; text-decoration: none;
+    display: inline-block;
+    transition: all 0.35s ease;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.2);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,169,110,0.4);
+  }
+  .btn-outline {
+    border: 1px solid rgba(245,241,234,0.4);
+    color: var(--offwhite);
+    padding: 1rem 2.5rem;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; background: transparent;
+    text-decoration: none; display: inline-block;
+    transition: all 0.35s ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--offwhite);
+    background: rgba(245,241,234,0.08);
+    transform: translateY(-2px);
+  }
+
+  /* LEAF SVGs */
+  .leaves-container {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .leaf {
+    position: absolute; opacity: 0.12;
+    animation: leafFloat linear infinite;
+    fill: var(--sage-light);
+  }
+
+  @keyframes leafFloat {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.1; }
+    100% { transform: translateY(-100vh) rotate(360deg) translateX(40px); opacity: 0; }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(245,241,234,0.5); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(245,241,234,0.5), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{transform:scaleY(1);opacity:0.5} 50%{transform:scaleY(0.5);opacity:1} }
+
+  /* SECTION COMMONS */
+  section { position: relative; overflow: hidden; }
+
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--offwhite);
+    color: var(--charcoal);
+    padding: 8rem 0;
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; max-width: 1200px; margin: 0 auto; padding: 0 3rem;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative; overflow: hidden;
+    border-radius: 2px;
+  }
+  .about-img-wrap img {
+    width: 100%; height: 600px; object-fit: cover;
+    display: block; transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  .about-img-wrap:hover img { transform: scale(1.1); }
+  .about-img-mask {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--offwhite));
+  }
+  .about-tag {
+    display: inline-block;
+    background: var(--forest);
+    color: var(--gold);
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.5rem 1rem; margin-bottom: 2rem;
+  }
+  .about-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 400; line-height: 1.1;
+    color: var(--forest); margin-bottom: 2rem;
+  }
+  .about-h2 em { font-style: italic; color: var(--forest-light); }
+  .about-body {
+    font-size: 1rem; line-height: 1.85;
+    color: rgba(42,42,42,0.75); margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .about-credential {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-left: 2px solid var(--gold);
+    background: rgba(15,47,31,0.04);
+    margin-top: 2rem;
+  }
+  .about-credential strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--forest);
+  }
+  .about-credential span { font-size: 0.8rem; color: rgba(42,42,42,0.6); }
+
+  /* SERVICES */
+  #services {
+    background: var(--forest);
+    padding: 8rem 0;
+  }
+  .services-header {
+    text-align: center; max-width: 700px; margin: 0 auto 5rem; padding: 0 2rem;
+  }
+  .services-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300; line-height: 1.1; color: var(--offwhite);
+    margin-bottom: 1rem;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; max-width: 1200px; margin: 0 auto; padding: 0 3rem;
+  }
+  .service-card {
+    background: rgba(30,82,53,0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(122,158,135,0.12);
+    padding: 3rem 2.5rem;
+    transition: all 0.4s ease;
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.06), transparent);
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .service-card:hover {
+    background: rgba(30,82,53,0.5);
+    border-color: rgba(201,169,110,0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 48px; height: 48px; margin-bottom: 2rem;
+    color: var(--gold); opacity: 0.9;
+  }
+  .service-num {
+    position: absolute; top: 2rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: rgba(122,158,135,0.1);
+    line-height: 1;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--offwhite); margin-bottom: 1rem;
+  }
+  .service-card p {
+    font-size: 0.875rem; line-height: 1.75;
+    color: rgba(245,241,234,0.55); font-weight: 300;
+  }
+  .service-card .service-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 1.5rem; font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    opacity: 0; transform: translateY(5px);
+    transition: all 0.3s ease; text-decoration: none;
+  }
+  .service-card:hover .service-link { opacity: 1; transform: translateY(0); }
+
+  /* TESTIMONIALS */
+  #testimonials {
+    background: var(--sand-light);
+    padding: 8rem 0;
+    position: relative; overflow: hidden;
+  }
+  .testimonials-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=1600&q=80');
+    background-size: cover; background-position: center;
+    opacity: 0.06;
+  }
+  .testimonials-inner { max-width: 900px; margin: 0 auto; padding: 0 3rem; position: relative; }
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+  .testimonials-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 400; color: var(--forest);
+  }
+  .testimonial-slide { display: none; animation: fadeSlide 0.6s ease; }
+  .testimonial-slide.active { display: block; }
+  @keyframes fadeSlide { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem; line-height: 0.6;
+    color: rgba(15,47,31,0.1);
+    display: block; margin-bottom: -2rem;
+    user-select: none;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 400; font-style: italic;
+    color: var(--forest); line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .author-line { width: 30px; height: 1px; background: var(--gold); }
+  .author-name {
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--charcoal); font-weight: 500;
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1.5rem; letter-spacing: 0.1em; }
+  .testimonial-controls {
+    display: flex; align-items: center; gap: 1rem; margin-top: 3rem; justify-content: center;
+  }
+  .t-btn {
+    width: 44px; height: 44px; border: 1px solid rgba(15,47,31,0.25);
+    background: transparent; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--forest); transition: all 0.3s ease;
+  }
+  .t-btn:hover { background: var(--forest); color: var(--offwhite); }
+  .t-dots { display: flex; gap: 0.5rem; }
+  .t-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(15,47,31,0.25); cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .t-dot.active { background: var(--forest); transform: scale(1.4); }
+
+  /* GALLERY */
+  #gallery {
+    background: var(--charcoal);
+    padding: 8rem 0;
+  }
+  .gallery-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; padding: 0 2rem; }
+  .gallery-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--offwhite);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 0.75rem;
+    max-width: 1200px; margin: 0 auto; padding: 0 3rem;
+  }
+  .gallery-item {
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .gallery-item:nth-child(1) { grid-row: span 2; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    min-height: 280px;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,47,31,0.85) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s ease;
+    display: flex; align-items: flex-end;
+    padding: 2rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--offwhite);
+    transform: translateY(10px);
+    transition: transform 0.4s ease 0.05s;
+  }
+  .gallery-item:hover .gallery-caption { transform: translateY(0); }
+
+  /* WHY CHOOSE */
+  #why {
+    background: var(--forest-mid);
+    padding: 8rem 0;
+    position: relative; overflow: hidden;
+  }
+  .why-foliage {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=60');
+    background-size: cover; background-position: center;
+    opacity: 0.04;
+  }
+  .why-inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; position: relative; }
+  .why-header { text-align: center; margin-bottom: 5rem; }
+  .why-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--offwhite);
+  }
+  .why-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; }
+  .why-item { text-align: center; }
+  .why-icon {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: var(--gold);
+    background: rgba(201,169,110,0.05);
+    transition: all 0.3s ease;
+  }
+  .why-item:hover .why-icon {
+    background: rgba(201,169,110,0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(201,169,110,0.2);
+  }
+  .why-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 500;
+    color: var(--offwhite); margin-bottom: 0.5rem;
+  }
+  .why-item p {
+    font-size: 0.8rem; color: rgba(245,241,234,0.5);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  /* STATEMENT */
+  #statement {
+    background: var(--offwhite);
+    padding: 10rem 2rem;
+    text-align: center;
+  }
+  .statement-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--forest);
+    max-width: 800px; margin: 0 auto 2rem;
+  }
+  .statement-h2 em { font-style: italic; color: var(--forest-light); }
+  .statement-line {
+    width: 60px; height: 1px;
+    background: var(--gold); margin: 0 auto;
+  }
+
+  /* FINAL CTA */
+  #cta {
+    background: var(--forest);
+    padding: 10rem 2rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?w=1600&q=70');
+    background-size: cover; background-position: center;
+    opacity: 0.12;
+  }
+  .cta-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(15,47,31,0.3), rgba(15,47,31,0.95));
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300; color: var(--offwhite);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+  .cta-sub {
+    font-size: 0.9rem; color: rgba(245,241,234,0.55);
+    letter-spacing: 0.08em; margin-bottom: 3rem;
+  }
+  .btn-glow {
+    background: var(--gold);
+    color: var(--forest);
+    padding: 1.1rem 3rem;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 500; cursor: pointer;
+    border: none;
+    display: inline-block; text-decoration: none;
+    position: relative;
+    animation: glowPulse 3s ease-in-out infinite;
+    transition: all 0.35s ease;
+  }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(201,169,110,0.3); }
+    50% { box-shadow: 0 0 50px rgba(201,169,110,0.6), 0 0 80px rgba(201,169,110,0.2); }
+  }
+  .btn-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 60px rgba(201,169,110,0.5) !important;
+    animation: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #080f0b;
+    padding: 4rem 3rem 2rem;
+    border-top: 1px solid rgba(122,158,135,0.1);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 3rem;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--offwhite);
+    margin-bottom: 1rem;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-brand-desc {
+    font-size: 0.85rem; color: rgba(245,241,234,0.4);
+    line-height: 1.7; max-width: 280px; font-weight: 300;
+  }
+  .footer-col h5 {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .footer-col a, .footer-col p {
+    display: block; font-size: 0.85rem;
+    color: rgba(245,241,234,0.45); text-decoration: none;
+    margin-bottom: 0.75rem; font-weight: 300;
+    transition: color 0.3s ease;
+  }
+  .footer-col a:hover { color: var(--offwhite); }
+  .footer-bottom {
+    border-top: 1px solid rgba(122,158,135,0.08);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-bottom p {
+    font-size: 0.75rem; color: rgba(245,241,234,0.25);
+    letter-spacing: 0.05em;
+  }
+  .isa-badge {
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 0.4rem 1rem;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* REVEAL CLASSES */
+  .reveal { opacity: 0; transform: translateY(30px); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); }
+  .reveal-right { opacity: 0; transform: translateX(40px); }
+  .reveal-scale { opacity: 0; transform: scale(0.95); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1) { grid-row: span 1; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">Elevated <span>Arbor</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#cta" class="nav-cta">Consultation</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-fog"></div>
+
+  <!-- Floating Leaves -->
+  <div class="leaves-container" id="leavesContainer"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">ISA Certified Arborist · Wilson County & Surrounding Areas</div>
+    <h1 class="hero-h1" id="heroTitle">
+      Elevating the Health,<br/>
+      <em>Beauty & Longevity</em><br/>
+      of Your Trees
+    </h1>
+    <p class="hero-sub">ISA Certified Expertise &nbsp;·&nbsp; Precision Pruning &nbsp;·&nbsp; Long-Term Tree Health</p>
+    <div class="hero-buttons">
+      <a href="#cta" class="btn-primary">Request Consultation</a>
+      <a href="#gallery" class="btn-outline">View Our Work</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-left">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85" alt="Arborist at work in tree canopy" id="aboutImg" />
+      <div class="about-img-mask"></div>
+    </div>
+    <div>
+      <span class="about-tag">About Aaron</span>
+      <h2 class="about-h2 reveal">
+        A Passion for Trees.<br/>
+        <em>A Commitment to Excellence.</em>
+      </h2>
+      <p class="about-body reveal">
+        Aaron didn't stumble into arboriculture — he was called to it. As an ISA Certified Arborist, he brings a rare combination of scientific expertise and genuine reverence for the living canopy that defines our landscapes.
+      </p>
+      <p class="about-body reveal">
+        He takes the time to walk you through every recommendation, explaining not just what needs to be done — but why. Homeowners consistently describe the experience as illuminating: suddenly seeing their trees as the complex, valuable living assets they truly are.
+      </p>
+      <p class="about-body reveal">
+        From the moment Aaron arrives to the moment he leaves your property — clean, orderly, and transformed — every detail reflects his standards. Fair pricing. Punctual arrival. Thorough cleanup. No surprises.
+      </p>
+      <div class="about-credential reveal">
+        <div>
+          <strong>Aaron – ISA Certified Arborist</strong>
+          <span style="display:block;margin-top:0.25rem">Serving Wilson County & Surrounding Areas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <span class="section-label">What We Do</span>
+    <h2 class="services-h2 reveal">Expert Care,<br/><em style="font-style:italic;color:var(--sage-light)">Precisely Delivered</em></h2>
+  </div>
+  <div class="services-grid" id="servicesGrid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <h3>Arborist Consultations</h3>
+      <p>ISA-certified assessments that give you a clear, honest picture of your trees' health, structure, and long-term needs — with no upselling, just expertise.</p>
+      <a href="#cta" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+      </svg>
+      <h3>Tree Pruning</h3>
+      <p>Precision crown shaping, deadwood removal, and structural guidance that enhances beauty while promoting decades of healthy growth.</p>
+      <a href="#cta" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+      </svg>
+      <h3>Tree Removal</h3>
+      <p>When a tree must come down, we remove it safely, efficiently, and respectfully — leaving your property cleaner than we found it.</p>
+      <a href="#cta" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+      </svg>
+      <h3>Tree Health Inspections</h3>
+      <p>Comprehensive evaluations identifying disease, pest damage, root issues, and structural vulnerabilities before they become costly crises.</p>
+      <a href="#cta" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l7.5-7.5 7.5 7.5m-15 6l7.5-7.5 7.5 7.5" />
+      </svg>
+      <h3>Fertilizing</h3>
+      <p>Scientifically balanced nutrition programs tailored to your specific species and soil conditions — giving roots what they truly need to thrive.</p>
+      <a href="#cta" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <h3>Integrated Pest Management</h3>
+      <p>Strategic, environmentally responsible interventions that protect your trees from harmful insects and disease with minimal ecological impact.</p>
+      <a href="#cta" class="service-link">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-bg" id="testimonialsParallax"></div>
+  <div class="testimonials-inner">
+    <div class="testimonials-header reveal">
+      <span class="section-label" style="color:var(--forest-light)">Client Stories</span>
+      <h2 class="testimonials-h2">What Our Clients Say</h2>
+    </div>
+
+    <div id="testimonialSlider">
+      <div class="testimonial-slide active">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Aaron explained every single thing he was going to do before he started. I felt completely informed, and when he was finished my live oak looked absolutely magnificent. My trees have never looked so healthy.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Willow Gilson</span>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Extremely fair pricing — I had quotes from two other companies and Aaron came in well below them while clearly knowing far more about trees than either of them. Honest and knowledgeable in every way.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Wendi</span>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Left our yard in better condition than he found it. Every single branch, every piece of debris — gone. The property looked pristine. We could not be more thrilled with the entire experience.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Kathy Urtiaga</span>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">I've never hired an arborist who took the time to educate me the way Aaron did. He walked me through the health of each tree, showed me what to watch for, and treated the whole consultation like a partnership. Remarkable.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Tony Pantoja</span>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Professional from start to finish. Aaron showed up exactly when he said he would, the work was done with real precision, and my trees look like they belong in a magazine. Highly recommend without hesitation.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Michael Fisher</span>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">I was worried about a large oak near my house — Aaron assessed it thoroughly, was completely upfront about what was needed and what could wait. No pressure, just genuine expertise and honest advice. Rare to find.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Martha K.</span>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">My pecan trees are beautiful again. I didn't realize how much proper pruning and care could transform them. Aaron's passion for what he does comes through in everything — the results speak for themselves.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Rosa Linda Perez</span>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Friendly, professional, thorough. Aaron treated our property with respect throughout the entire project. The transformation is stunning and the pricing was more than fair. We'll be calling him every season.</p>
+        <div class="testimonial-author">
+          <div class="author-line"></div>
+          <span class="author-name">Patrick Palmer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-controls reveal">
+      <button class="t-btn" id="tPrev">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="t-btn" id="tNext">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <span class="section-label">Our Work</span>
+    <h2 class="gallery-h2 reveal">Before &amp; After.<br/><em style="font-style:italic;color:var(--sage-light)">Transformed.</em></h2>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=800&q=85" alt="Live Oak Restoration" />
+      <div class="gallery-overlay"><span class="gallery-caption">Live Oak Restoration</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=700&q=85" alt="Red Oak Recovery" />
+      <div class="gallery-overlay"><span class="gallery-caption">Red Oak Recovery After Lightning Strike</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&q=85" alt="Canopy Clearance" />
+      <div class="gallery-overlay"><span class="gallery-caption">Canopy Clearance & Structural Pruning</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700&q=85" alt="Tree Health Restoration" />
+      <div class="gallery-overlay"><span class="gallery-caption">Mature Oak Health Restoration</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&q=85" alt="Golden Hour Landscape" />
+      <div class="gallery-overlay"><span class="gallery-caption">Landscape Canopy Enhancement</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <div class="why-foliage" id="whyFoliage"></div>
+  <div class="why-inner">
+    <div class="why-header">
+      <span class="section-label">Why Elevated Arbor</span>
+      <h2 class="why-h2 reveal">Five Reasons Homeowners<br/>Choose Us. Every Time.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+        </div>
+        <h4>ISA Certified Expertise</h4>
+        <p>Backed by the industry's highest credential — not guesswork</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l7.5-7.5 7.5 7.5m-15 6l7.5-7.5 7.5 7.5" /></svg>
+        </div>
+        <h4>Long-Term Tree Health</h4>
+        <p>We optimize for your trees' future, not just today's appearance</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+        <h4>Honest & Transparent Pricing</h4>
+        <p>Fair quotes with no surprises — ever</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+        </div>
+        <h4>Clean & Respectful Worksite</h4>
+        <p>We leave your property spotless — guaranteed</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+        </div>
+        <h4>Personalized Attention</h4>
+        <p>Every property, every tree — treated as one-of-a-kind</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section id="statement">
+  <div class="statement-h2 reveal">
+    "Your Trees Are<br/><em>Living Assets.</em><br/>They Deserve Expert Care."
+  </div>
+  <div class="statement-line reveal"></div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="cta-bg" id="ctaBg"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="section-label reveal">Begin Your Journey</span>
+    <h2 class="cta-h2 reveal">Let's Elevate<br/>Your Landscape.</h2>
+    <p class="cta-sub reveal">Wilson County & Surrounding Areas &nbsp;·&nbsp; ISA Certified &nbsp;·&nbsp; Free Consultation</p>
+    <a href="tel:+15551234567" class="btn-glow reveal">Schedule Your Tree Consultation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Elevated <span>Arbor</span> Solutions</div>
+      <p class="footer-brand-desc">ISA-certified arboricultural care for discerning homeowners throughout Wilson County and surrounding communities.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#services">Arborist Consultations</a>
+      <a href="#services">Tree Pruning</a>
+      <a href="#services">Tree Removal</a>
+      <a href="#services">Health Inspections</a>
+      <a href="#services">Fertilizing</a>
+      <a href="#services">Pest Management</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <p>Wilson County, TN</p>
+      <p>&amp; Surrounding Areas</p>
+      <a href="tel:+15551234567">(555) 123-4567</a>
+      <a href="mailto:aaron@elevatedarbor.com">aaron@elevatedarbor.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Elevated Arbor Solutions. All rights reserved.</p>
+    <div class="isa-badge">ISA Certified Arborist</div>
+  </div>
+</footer>
+
+<script>
+// NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// GSAP
+gsap.registerPlugin(ScrollTrigger);
+
+// HERO PARALLAX
+gsap.to('#heroBg', {
+  yPercent: 30,
+  ease: 'none',
+  scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+});
+
+// HERO TEXT ENTRANCE
+const heroTl = gsap.timeline({ delay: 0.2 });
+heroTl.from('.hero-badge', { opacity: 0, y: 20, duration: 0.8, ease: 'power2.out' })
+  .from('#heroTitle', { opacity: 0, y: 40, duration: 1, ease: 'power3.out' }, '-=0.4')
+  .from('.hero-sub', { opacity: 0, y: 20, duration: 0.7, ease: 'power2.out' }, '-=0.5')
+  .from('.hero-buttons > *', { opacity: 0, y: 20, duration: 0.6, stagger: 0.15, ease: 'power2.out' }, '-=0.4')
+  .from('.scroll-indicator', { opacity: 0, duration: 0.8, ease: 'power2.out' }, '-=0.2');
+
+// LEAVES
+function createLeaves() {
+  const container = document.getElementById('leavesContainer');
+  const leafPaths = [
+    'M10 0 C15 5, 20 15, 10 25 C0 15, 5 5, 10 0Z',
+    'M8 0 C16 8, 18 18, 8 26 C-2 18, 0 8, 8 0Z',
+    'M12 2 C18 8, 20 20, 10 28 C0 20, 2 8, 12 2Z'
+  ];
+  for (let i = 0; i < 12; i++) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 30');
+    svg.setAttribute('width', (12 + Math.random() * 16) + 'px');
+    svg.setAttribute('height', (16 + Math.random() * 20) + 'px');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', leafPaths[Math.floor(Math.random() * leafPaths.length)]);
+    path.setAttribute('fill', `rgba(122, 158, 135, ${0.2 + Math.random() * 0.3})`);
+    svg.appendChild(path);
+    svg.classList.add('leaf');
+    svg.style.left = (Math.random() * 100) + '%';
+    svg.style.top = (80 + Math.random() * 20) + '%';
+    svg.style.animationDuration = (8 + Math.random() * 12) + 's';
+    svg.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(svg);
+  }
+}
+createLeaves();
+
+// REVEAL ANIMATIONS
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, y: 35 },
+    { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+    }
+  );
+});
+document.querySelectorAll('.reveal-left').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, x: -50 },
+    { opacity: 1, x: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none none' }
+    }
+  );
+});
+document.querySelectorAll('.reveal-right').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, x: 50 },
+    { opacity: 1, x: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none none' }
+    }
+  );
+});
+
+// SERVICES STAGGER
+gsap.fromTo('.service-card',
+  { opacity: 0, y: 40 },
+  { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '#servicesGrid', start: 'top 80%' }
+  }
+);
+
+// GALLERY STAGGER
+gsap.fromTo('.gallery-item',
+  { opacity: 0, scale: 0.95 },
+  { opacity: 1, scale: 1, duration: 0.7, stagger: 0.12, ease: 'power2.out',
+    scrollTrigger: { trigger: '#galleryGrid', start: 'top 80%' }
+  }
+);
+
+// ABOUT IMAGE PARALLAX
+gsap.to('#aboutImg', {
+  yPercent: -8,
+  ease: 'none',
+  scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true }
+});
+
+// TESTIMONIALS PARALLAX
+gsap.to('#testimonialsParallax', {
+  yPercent: 15,
+  ease: 'none',
+  scrollTrigger: { trigger: '#testimonials', start: 'top bottom', end: 'bottom top', scrub: true }
+});
+
+// WHY ITEMS STAGGER
+gsap.fromTo('.why-item',
+  { opacity: 0, y: 30 },
+  { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
+    scrollTrigger: { trigger: '.why-grid', start: 'top 80%' }
+  }
+);
+
+// CTA PARALLAX
+gsap.to('#ctaBg', {
+  yPercent: 20,
+  ease: 'none',
+  scrollTrigger: { trigger: '#cta', start: 'top bottom', end: 'bottom top', scrub: true }
+});
+
+// TESTIMONIAL SLIDER
+const slides = document.querySelectorAll('.testimonial-slide');
+const dotsContainer = document.getElementById('tDots');
+let current = 0;
+
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 't-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goTo(i);
+  dotsContainer.appendChild(dot);
+});
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  dotsContainer.children[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dotsContainer.children[current].classList.add('active');
+}
+
+document.getElementById('tNext').onclick = () => goTo(current + 1);
+document.getElementById('tPrev').onclick = () => goTo(current - 1);
+
+// AUTO-ADVANCE
+setInterval(() => goTo(current + 1), 6000);
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
